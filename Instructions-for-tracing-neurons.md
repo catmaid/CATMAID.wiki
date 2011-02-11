@@ -67,6 +67,45 @@ should see a green node appear, like this:
 
 [[first-node.png]]
 
-The green node is always the **active node**.  This is important,
-since whenever you click subsequently, the new node will be linked to
-whatever was the active node.
+The green node is always the **active node**.
+
+### The Active Node ###
+
+The active node is important, since any new node you create by
+clicking will be linked to that node.  To make a different node the
+active node, just left-click on it.
+
+(If you want to create a completely new skeleton, there must be no
+active node - to deselect it, hold down Control and left-click
+somewhere other than on a node.)
+
+Try clicking elsewhere within this layer to create a line of nodes.
+Try changing the active node to one of the middle nodes, and continue
+clicking to create a branch.
+
+You can move any node by clicking on it and dragging it around.
+
+### Deleting Nodes ###
+
+To delete a node, hold down Control and Shift, and left-click on the
+node.
+
+### Splitting Skeletons ###
+
+To split a skeleton into two, select the node at which you want to
+split the skeleton, and then click on the "Split Skeleton" icon in the
+toolbar, which looks like this: [[scissors.png]]
+
+### Joining Skeletons ###
+
+To join one skeleton to another one, so that they form a single
+skeleton, hold down Shift and left-click on a node in the other
+skeleton.
+
+### Tagging Nodes ###
+
+To add a tag to the active node, press 't' - FIXME: finish
+
+
+### Creating Synapses ###
+

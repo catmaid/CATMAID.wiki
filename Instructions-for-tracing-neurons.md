@@ -50,3 +50,23 @@ a new neuron in, and select "Create neuron":
 
 [[object-tree-create-neuron.png]]
 
+You might want to rename the neuron by right clicking on it and
+selecting "Rename Neuron".  Now click on your neuron to make sure that
+it is highlighted in blue, like this:
+
+[[highlighted-neuron.png]]
+
+While the neuron is highlighted like that, any new skeletons you
+create by clicking in the interface will be children of that neuron.
+You can now close the object tree (by clicking in the top right hand
+corner of the pane).
+
+So, to place the first node in your neuron's skeleton, just left-click
+within a membrane that doesn't already have yellow node in it.  You
+should see a green node appear, like this:
+
+[[first-node.png]]
+
+The green node is always the **active node**.  This is important,
+since whenever you click subsequently, the new node will be linked to
+whatever was the active node.

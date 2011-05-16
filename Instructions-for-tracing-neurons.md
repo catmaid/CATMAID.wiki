@@ -112,7 +112,28 @@ skeleton.  (You may not join any part of a skeleton to itself.)
 
 ### Tagging Nodes ###
 
-To add a tag to the active node, press 't' - FIXME: finish
+To add a tag to the active node, press 't', you should see
+something like the following:
+
+[[tag-after-t.png]]
+
+Then you can type a tag:
+
+[[tag-after-writing-todo.png]]
+
+... and press enter:
+
+[[tag-after-enter.png]]
+
+In order to actually save your tag to the database, you then
+need to click "Save":
+
+[[tag-after-save.png]]
+
+At any time, you can toggle the visibility of the tags with this
+button in the toolbar: [[tag-toggle.png]]
 
 ### Creating Synapses ###
+
+FIXME: finish
 

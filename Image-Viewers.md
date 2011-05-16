@@ -1,5 +1,5 @@
 ## Web
-* "Biological Image Viewer Kitware" http://www.cmake.org/Wiki/index.php?title=IMServer:Demos&oldid=39560
+* [[Biological Image Viewer Kitware | http://www.cmake.org/Wiki/index.php?title=IMServer:Demos&oldid=39560]]
 * http://www.mouseconnectome.org/iConnectome/
 * http://flybrain.inf.ed.ac.uk/site/stacks/
 * [[Open Connectome Project | http://openconnectomeproject.org]]

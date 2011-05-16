@@ -75,9 +75,9 @@ The active node is important, since any new node you create by
 clicking will be linked to that node.  To make a different node the
 active node, just left-click on it.
 
-(If you want to create a completely new skeleton, there must be no
-active node - to deselect it, hold down Control and left-click
-somewhere other than on a node.)
+(If you want to create a completely new skeleton, there must be
+no active node - to deselect it, hold down Control (or ⌘ on Mac
+OS) and left-click somewhere other than on a node.)
 
 Try clicking elsewhere within this layer to create a line of nodes.
 Try changing the active node to one of the middle nodes, and continue
@@ -87,8 +87,8 @@ You can move any node by clicking on it and dragging it around.
 
 ### Deleting Nodes ###
 
-To delete a node, hold down Control and Shift, and left-click on the
-node.
+To delete a node, hold down Control (or ⌘ on Mac OS) and Shift,
+and left-click on the node.
 
 ### Splitting Skeletons ###
 
@@ -105,7 +105,6 @@ skeleton.
 ### Tagging Nodes ###
 
 To add a tag to the active node, press 't' - FIXME: finish
-
 
 ### Creating Synapses ###
 

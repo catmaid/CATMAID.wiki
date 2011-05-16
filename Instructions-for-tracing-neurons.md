@@ -1,4 +1,5 @@
-Before you can start tracing, you need to log in.  You can do this in the boxes in the top right hand corner of the page.
+Before you can start tracing, you need to log in.  You can do
+this in the boxes in the top right hand corner of the page.
 
 ### Basic Concepts
 
@@ -96,11 +97,18 @@ To split a skeleton into two, select the node at which you want to
 split the skeleton, and then click on the "Split Skeleton" icon in the
 toolbar, which looks like this: [[scissors.png]]
 
+Then click on the node at which you want to split the skeleton.
+You will then end up with two skeletons in the containing
+neuron.  All parts of the skeleton from the root node up to and
+including the split point will still be in the original
+skeleton, but the nodes downstream from that point will be in a
+new skeleton.
+
 ### Joining Skeletons ###
 
 To join one skeleton to another one, so that they form a single
 skeleton, hold down Shift and left-click on a node in the other
-skeleton.
+skeleton.  (You may not join any part of a skeleton to itself.)
 
 ### Tagging Nodes ###
 

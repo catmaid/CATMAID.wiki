@@ -131,9 +131,38 @@ need to click "Save":
 [[tag-after-save.png]]
 
 At any time, you can toggle the visibility of the tags with this
-button in the toolbar: [[tag-toggle.png]]
+button in the toolbar:
+
+[[tag-toggle.png]]
 
 ### Creating Synapses ###
 
-FIXME: finish
+There are two possible ways of creating synapses.  The
+recommended way unless you have many to annotate is the
+following:
 
+Suppose you have traced up to the active node in this screenshot
+(the green node) and want to annotate the nearby synapse:
+
+[[synapse-progress0000.png]]
+
+If you shift-click on the synaptic cleft (or where you think it
+should be) you'll see a larger green circle appear, which is a
+connector:
+
+[[synapse-progress0001.png]]
+
+The purple arrow leading to the large connector indicates that
+your original node is presynaptic to the connector.  Then you
+can add a postsynaptic partner by shift-clicking in the center
+of a membrane that appears to be postsynaptic:
+
+[[synapse-progress0002.png]]
+
+By repeating the last step you can mark multiple postsynaptic
+partners:
+
+[[synapse-progress0003.png]]
+
+When you have finished, click on the origin node again to make
+it active and you can carry on tracing.

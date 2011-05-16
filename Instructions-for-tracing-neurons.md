@@ -166,3 +166,22 @@ partners:
 
 When you have finished, click on the origin node again to make
 it active and you can carry on tracing.
+
+#### Dropping Multiple Synapses ####
+
+The alternative approach to creating synapse is to switch to
+synapse-dropping mode with this button in the toolbar:
+
+[[synapse-dropping-button.png]]
+
+Once you've selected that mode, any click in space on in the
+interface will create a synapse, so you can add many in one go,
+without needing to start by linking them from a treenode:
+
+[[synapse-dropping-three.png]]
+
+In order to carry on tracing, you need to switch back to the
+normal tracing mode with this button:
+
+[[synapse-dropping-switch-back.png]]
+

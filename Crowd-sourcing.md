@@ -1,5 +1,4 @@
 A good summary on the topic of how to build a crow-sourcing community:
-
 http://cacm.acm.org/magazines/2011/4/106563-crowdsourcing-systems-on-the-world-wide-web/fulltext#
 
 A GoogleTalk from the founder of StackOverflow is very insightful:
@@ -18,9 +17,8 @@ Learning from StackOverflow.com http://www.youtube.com/watch?v=NWHfY_lvKIQ&featu
 Also helpful for extending our schema are the descriptions of the stackoverflow tables:
 http://sqlserverpedia.com/wiki/Understanding_the_StackOverflow_Database_Schema
 
-
+Relevance to crowdsourcing:
 http://behind-the-enemy-lines.blogspot.com/2011/05/pay-enough-or-dont-pay-at-all.html
-Relevance to crowdsourcing  
 
 I found the results pretty interesting, with significant implications
 for micro-crowdsourcing. While volunteers may be great for various tasks

@@ -185,3 +185,19 @@ normal tracing mode with this button:
 
 [[synapse-dropping-switch-back.png]]
 
+### Using the node table ###
+
+You may need to find a particular node of a treeline, for
+example if it was tagged with TODO and you need to go back to
+it.  The easiest way to locate particular nodes in a skeleton is
+to select a node in that skeleton and click on the treenode
+table button:
+
+[[treenode-table.png]]
+
+This will bring up a table of all the nodes in that skeleton:
+
+[[treenode-table-open.png]]
+
+You can sort this table by clicking in the column headings.  To
+go to a particular node, just double click on the row.

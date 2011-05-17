@@ -1,0 +1,1 @@
+<a href="http://www.flickr.com/photos/39239120@N07/5730653716/" title="IE8 JavaScript Error Console by jovoj, on Flickr"><img src="http://farm3.static.flickr.com/2428/5730653716_c8c990bd38.jpg" width="500" height="319" alt="IE8 JavaScript Error Console"></a>

@@ -4,9 +4,9 @@ We haven't yet worked out a good security model for users and groups yet.  The i
 
 * A group may want to have one instance of CATMAID running where some projects are visible to any user on the internet, but others are only visible to the group of users who are working on the project.
 
-* You should be able to allow certain users to view all tracings in a project without being able to edit them.
+* You should be able to allow certain users to view all tracings in a project without being able to edit them - in other words, there should be a least the options of "read-only" and "read-write".
 
-* You should be able to assign permissions to projects at a group level.  e.g. say that 
+* You should be able to assign permissions to projects at a group level, rather than having to specify individual users.
 
 ### Neuron level:
 

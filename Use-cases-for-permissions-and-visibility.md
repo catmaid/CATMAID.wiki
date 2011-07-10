@@ -1,8 +1,10 @@
-We haven't yet worked out a good security model for 
+We haven't yet worked out a good security model for users and groups yet.  The idea of this page is to collect a list of Use Cases so that we can work out how flexible the system needs to be, and what additional tables and columns might be required in the database.  Please add more if you think of anything - this is just a quick initial list.
 
 ### Project Level:
 
 * A group may want to have one instance of CATMAID running where some projects are visible to any user on the internet, but others are only visible to the group of users who are working on the project.
+
+* You should be able to allow certain users to view all tracings in a project without being able to edit them.
 
 * You should be able to assign permissions to projects at a group level.  e.g. say that 
 
@@ -13,6 +15,7 @@ We haven't yet worked out a good security model for
 * Perhaps an alternative to the previous one, just allow new neurons to be set to "invisible", meaning that they are only visible to the user who created them.  I (@mhl) would prefer them to be visible but marked "in progress", on the basis that then you can avoid accidentally double-tracing neurons.
 
 * @unidesigner suggested that it would be good to be able to state that certain users don't see any annotations other than the skeleton they're tracing out.  (This might be a basis for a crowd-sourced tracing effort.)
+
 
 ### Skeleton level:
 

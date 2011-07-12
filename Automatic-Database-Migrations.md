@@ -12,5 +12,6 @@ FIXME: complete this page
 ## I got the error "Migrating the database failed."
 
 This might occur in one of two cases:
+
 * You're adding a new migration yourself.  Something's wrong with your SQL, and you need to check the error in Apache's `error.log` file.
 * You've just updated the code for an existing installation of CATMAID.  Please see "I want to switch an existing database to use automatic migrations" above.

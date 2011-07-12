@@ -48,7 +48,7 @@ Now visit your CATMAID web page and the schema of the database will be updated. 
 
 This might occur in one of two cases:
 
-* You're adding a new migration yourself.  Something's wrong with your SQL, and you need to check the error in Apache's `error.log` file.
+* You're adding a new migration yourself.  Something's wrong with your SQL, and you need to check the error in Apache's `error.log` file and then fix the SQL that you added to `migrations.php`.
 * Or you've just updated the code for an existing installation of CATMAID.  Please see "I want to switch an existing database to use automatic migrations" above.
 
 ## How does this affect new installations?

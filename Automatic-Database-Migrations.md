@@ -26,7 +26,7 @@ This will add a new migration to the file `inc/migrations.php`.  You should edit
     EOMIGRATION
     ),
 
-You just replace the line `[Put your migration here.]` with your SQL.  The next time you reload CATMAID from your browser, this migration will be automatically run.  You will have to commit and push that change before (or in the same commit as) code that relies on the new version of the schema, of course.
+You just replace the line `[Put your migration here.]` with your SQL.  The next time you reload CATMAID from your browser, this migration will be automatically run.  You should commit and push that change before (or in the same commit as) code that relies on the new version of the schema, of course.
 
 ## I want to switch an existing database to use automatic migrations
 

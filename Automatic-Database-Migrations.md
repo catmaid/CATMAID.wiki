@@ -1,5 +1,12 @@
 Historically, keeping your database in sync with what's expected by the code has been error-prone and annoying, but now CATMAID has a simple system for automatic migrations.  If the backend detects that the code requires updates to the database schema, it will apply those automatically.  This page describes what you need to know about these migrations.
 
+## I got the error "Migrating the database failed."
+
+This might occur in one of two cases:
+
+* You're adding a new migration yourself.  Something's wrong with your SQL, and you need to check the error in Apache's `error.log` file and then fix the SQL that you added to `migrations.php`.
+* Or you've just updated the code for an existing installation of CATMAID.  Please see "I want to switch an existing database to use automatic migrations" below.
+
 ## What happened to `master.sql`?
 
 `master.sql` is no longer required, and I've removed it to avoid people thinking that they should make changes to that file.  If you want a dump of the schema of the database please use `scripts/dump-database-schema.sh`.
@@ -43,13 +50,6 @@ If you're *really* sure that you don't need any of the data in your catmaid data
     # the functions already exist.  You can safely ignore these.)
 
 Now visit your CATMAID web page and the schema of the database will be updated.  If you want to add back the example projects, <del>you need to run the script `scripts/add-example-projects.py`</del>.  (FIXME: write that script - until I've done that you could just do `psql catmaid -U catmaid_user < docs/example-projects.sql`)
-
-## I got the error "Migrating the database failed."
-
-This might occur in one of two cases:
-
-* You're adding a new migration yourself.  Something's wrong with your SQL, and you need to check the error in Apache's `error.log` file and then fix the SQL that you added to `migrations.php`.
-* Or you've just updated the code for an existing installation of CATMAID.  Please see "I want to switch an existing database to use automatic migrations" above.
 
 ## How does this affect new installations?
 

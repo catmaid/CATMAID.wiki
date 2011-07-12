@@ -53,7 +53,7 @@ This might occur in one of two cases:
 
 ## How does this affect new installations?
 
-I have updated the INSTALL file in this commit: FIXME - complete this
+I have updated the INSTALL file in this commit: [0630168b7](https://github.com/acardona/CATMAID/commit/0630168b7d493ed92bd172878807d62c5275d89b)
 
 Now you can choose whether to insert the test projects separately from setting up the schema.
 

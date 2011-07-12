@@ -23,7 +23,7 @@ You just replace the line `[Put your migration here.]` with your SQL.  The next 
 
 ## I want to switch an existing database to use automatic migrations
 
-You can switch an existing database to use the migrations system, but you must start with your database in a known state.  The first migration defined in `migrations.php` takes an empty database to the state described by `docs/master.sql` in commit 5145c06574a2e6674faf59de435c220e8e9d3788.  (You can view that file with [this link](https://github.com/acardona/CATMAID/blob/5145c06574a2e6674faf59de435c220e8e9d3788/docs/master.sql).)
+You can switch an existing database to use the migrations system, but you must start with your database in a known state.  The first migration defined in `migrations.php` takes an empty database to the state described by `docs/master.sql` in commit 5145c06574a.  (You can view that file with [this link](https://github.com/acardona/CATMAID/blob/5145c06574a2e6674faf59de435c220e8e9d3788/docs/master.sql).)
 
 Once you have altered your database so that the schema is as in that commit, you can run `scripts/switch-to-migrations.py` to set the schema version in the database as if the first migration has just been successfully run.  After that point, automatic migrations should Just Work.  That script does some basic sanity checks to see if it looks as if your database is really in the right state, and will refuse to set the schema version if it detects a problem.  However, those checks are quite superficial (e.g. checking for the presence of particular tables, triggers and functions.
 

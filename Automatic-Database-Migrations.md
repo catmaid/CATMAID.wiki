@@ -1,5 +1,8 @@
-FIXME: complete this page
+Historically, keeping your database in sync with what's expected by the code has been error-prone and annoying, but now CATMAID has a simple system for automatic migrations.  If the backend detects that the code requires updates to the database schema, it will apply those automatically.  However, 
 
+## What happened to `master.sql`?
+
+`master.sql` is no longer required, and I've removed it to avoid people thinking that they should make changes to that file.  If you want a dump of the schema of the database please use 
 
 ## I want to make a change the the database
 

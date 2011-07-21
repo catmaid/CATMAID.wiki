@@ -1,3 +1,20 @@
+### Quick Start
+
+There are step-by-step instructions below, but as a quick-reference, once you're in tracing mode, the following mouse operations and keyboard shortcuts should mostly be what you need:
+
+* **click on a node**: make that node active
+* **ctrl-click in space**: deselect the active node
+* **ctrl-shift-click on a node**: delete that node
+* **shift-click on a treenode**: join two skeletons (if there was an active treenode)
+* **shift-click in space**: create a synapse (if there was an active treenode)
+* **shift-click in space**: create a post-synaptic treenode (if there was an active synapse)
+* **mouse wheel**: move up and down layers in the stack
+* **+** and **-**: zoom in and out
+
+(If you're using Mac OS, then in every instance you need to use ⌘ instead of ctrl.)  For help on other keyboard shortcuts, click on the "?" button in the toolbar.
+
+## In-depth Instructions
+
 Before you can start tracing, you need to log in.  You can do
 this in the boxes in the top right hand corner of the page.
 

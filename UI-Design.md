@@ -37,3 +37,5 @@ Stone et al 2005
 - Tolerance: prevent erros, help recovery
 - Accessibility: usable by all intended users, despite handicap,
 access device or environmental conditions
+
+Automatic browser testing: https://github.com/hjwp/Test-Driven-Django-Tutorial

@@ -1,0 +1,1 @@
+* [Transform bitmaps into vector graphics](http://potrace.sourceforge.net/)

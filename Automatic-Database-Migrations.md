@@ -49,7 +49,7 @@ If you're *really* sure that you don't need any of the data in your catmaid data
     # (You may get errors saying that the user role has already been created, and that
     # the functions already exist.  You can safely ignore these.)
 
-Now visit your CATMAID web page and the schema of the database will be updated.  If you want to add back the example projects, <del>you need to run the script `scripts/add-example-projects.py`</del>.  (FIXME: write that script - until I've done that you could just do `psql catmaid -U catmaid_user < docs/example-projects.sql`)
+Now visit your CATMAID web page and the schema of the database will be updated.  If you want to add back the example projects, you need to run the script `scripts/insert-example-projects.py`.
 
 ## How does this affect new installations?
 

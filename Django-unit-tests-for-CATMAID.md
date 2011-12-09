@@ -13,3 +13,16 @@ Suppose that to create the data for your test, you needed to add a skeleton and 
     scripts/dump-database-inserts.sh > django/applications/vncbrowser/data.sql
 
 Then run `git diff` to check that the additions to the fixtures make sense.  (It's a good idea to check how these changes to the fixtures affect which tests pass.)
+
+## Test coverage
+
+If you install `coverage.py` (`pip install coverage` in your virtualenv) you can generate test coverage statistics with:
+
+    coverage run ./manage.py test vncbrowser
+
+Then run:
+
+    coverage html
+
+... to generate HTML output in `htmlcov/index.html`
+

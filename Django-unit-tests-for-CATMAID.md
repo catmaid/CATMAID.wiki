@@ -4,6 +4,8 @@ FIXME: complete
 
 ## Dumping changes in a CATMAID instance back to the test fixtures
 
+FIXME: change these scripts so they're not hardcoding a database name
+
 Suppose that to create the data for your test, you needed to add a skeleton and a neuron in your CATMAID instance.  You should then dump the database back to the fixture files afterwards:
 
     cd ~/catmaid

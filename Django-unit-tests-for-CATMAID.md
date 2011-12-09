@@ -1,0 +1,13 @@
+## Loading the test fixtures (schema and data) into a new CATMAID database
+
+FIXME: complete
+
+## Dumping changes in a CATMAID instance back to the test fixtures
+
+Suppose that to create the data for your test, you needed to add a skeleton and a neuron in your CATMAID instance.  You should then dump the database back to the fixture files afterwards:
+
+    cd ~/catmaid
+    scripts/dump-database-schema.sh > django/applications/vncbrowser/tables.sql
+    scripts/dump-database-inserts.sh > django/applications/vncbrowser/data.sql
+
+Then run `git diff` to check that the additions to the fixtures make sense.  (It's a good idea to check how these changes to the fixtures affect which tests pass.)

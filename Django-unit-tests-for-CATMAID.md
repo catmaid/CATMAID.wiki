@@ -2,9 +2,9 @@
 
 FIXME: complete
 
-sudo -u postgres psql < docs/createuser.sql 
-psql -U catmaid_user catmaid_fixture < django/applications/vncbrowser/tables.sql
-psql -U catmaid_user catmaid_fixture < django/applications/vncbrowser/data.sql
+    sudo -u postgres psql < docs/createuser.sql 
+    psql -U catmaid_user catmaid_fixture < django/applications/vncbrowser/tables.sql
+    psql -U catmaid_user catmaid_fixture < django/applications/vncbrowser/data.sql
 
 ## Dumping changes in a CATMAID instance back to the test fixtures
 

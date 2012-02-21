@@ -67,3 +67,26 @@ The labeled pixels (RGBA) within a field-of-view need to be uploaded to the Tile
 > **col** e.g. set to 'x' to mean that the column axis (from top-left to top-right) uses the forth axis of the dataset
 
 > **image** the pixel data encoded as RGBA-based PNG
+
+> **metadata** metadata about particular labels as a list
+
+        {
+            "name": "eraser",
+            "color": 'rgba(255,255,255,1.0)',
+            "id": 0
+        },
+        {
+            "name": "cell membrane",
+            "color": 'rgb(255,0,0)',
+            "id": 1
+        },
+        {
+            "name": "cell interior",
+            "color": 'rgb(0,255,0)',
+            "id": 2
+        },
+        {
+            "name": "mitochondria",
+            "color": 'rgb(0,0,255)',
+            "id": 3
+        }

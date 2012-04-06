@@ -96,3 +96,7 @@ The labeled pixels (RGBA) within a field-of-view need to be uploaded to the Tile
             "color": 'rgb(0,0,255)',
             "id": 3
         }
+
+Tile Source Type 3
+------------------
+Serve image data tiles directly from an HDF5 file through the Django-backend.

@@ -1,5 +1,6 @@
 Tile Source Type 1
 ------------------
+See [this paper](http://bioinformatics.oxfordjournals.org/content/25/15/1984.full.pdf+html) for the folder name and file name convention
 
 Tile Source Type 2
 ------------------

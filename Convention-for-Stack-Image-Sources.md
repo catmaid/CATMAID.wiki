@@ -1,3 +1,8 @@
+Tile Source Type 1
+------------------
+
+Tile Source Type 2
+------------------
 This document describes the ongoing, proof-of-concept to use arbitary TileServers other than the pre-specified tile server in CATMAID. A proof-of-concept implementation using Ilastik (with Volumina & LazyFlow) is in development [here](https://github.com/ilastik/volumina/tree/server).
 
 Authors: Bernhard Kausler, Stephan Gerhard

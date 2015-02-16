@@ -28,6 +28,7 @@ Well-implemented widgets return copies of the `SkeletonModel` internally represe
 
 Following from the `SelectionTable` example, now manually add skeletons to it by selecting them in the canvas (click on an existing skeleton node) and then pushing the "Append" button of the Selection Table widget. Then we can get the SkeletonModel instances representing each Skeleton, in this case just one:
 
+    var st = SelectionTable.prototype.getInstances()[0];
     var models = st.getSkeletonModels();
 
 Here, `models` is an Object with skeleton ID as keys and `SkeletonModel` instances as values. To change the visibility of all the skeletons we will change the `selected` field of each, along with all other fields, via the method `setVisible`:

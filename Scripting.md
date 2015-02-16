@@ -52,13 +52,13 @@ Assuming you have a list of neurons in a Selection widget, and at least a subset
 
     // Assuming it is the first one opened:
     var st = SelectionTable.prototype.getInstances()[0];
-
+    
     // List of skeleton IDs
     var skids = st.getSelectedSkeletons();
-
+   
    // Pick one skeleton at random:
    var skid = skids[Math.floor(Math.random() * skids.length)];
-
+   
    // Select the skeleton in the canvas
    TracingTool.goToNearestInNeuronOrSkeleton("skeleton", skid);
 

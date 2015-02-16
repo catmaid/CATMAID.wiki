@@ -20,7 +20,7 @@ The `tables` array should contain one single entry:
 
 ## All widgets that list skeletons extend SkeletonSource ##
 
-The `SkeletonSource` is an Object that provides an interface for adding and getting skeletons. All widgets that can list and deliver skeletons extend `SkeletonSource`.
+The `SkeletonSource` is an Object that provides an interface for adding and getting skeletons. All widgets that can list and deliver skeletons extend `SkeletonSource`, and will be listed, when open, in the pulldown menu next to the "Append" button of every widget.
 
 Each skeleton is represented by a `SkeletonModel` object, which is a simple object holding fields for the ID and its selected state, with separate fields for the visibility of presynaptic sites, postsynaptic sites, meta information like "uncertain end", low-confidence edges etc., for skeleton text tags, and for the skeleton as a whole.
 

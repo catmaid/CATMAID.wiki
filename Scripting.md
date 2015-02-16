@@ -4,7 +4,48 @@ CATMAID is written in javascript on the client side. The whole of CATMAID is ava
 
 In Google Chrome, push shift+control+j (shift+command+j in MacOSX) or go to the menu "Tools - Javascript Console".
 
-# Select a neuron at random from a list of neurons in a Selection Table #
+# Accessing the content of widgets #
+
+## Each widget is an Object ##
+
+Every widget is an object, and the prototype of that object has an `instances` array. For example, open a Selection Table by clicking on its icon that looks like this: ['S']
+... and then open the Javascript Console, and type:
+
+    var tables = SelectionTable.prototype.getInstances();
+
+The `tables` array should contain one single entry:
+
+    var st = tables[0];
+
+
+## All widgets that list skeletons extend SkeletonSource ##
+
+The `SkeletonSource` is an Object that provides an interface for adding and getting skeletons. All widgets that can list and deliver skeletons extend `SkeletonSource`.
+
+Each skeleton is represented by a `SkeletonModel` object, which is a simple object holding fields for the ID and its selected state, with separate fields for the visibility of presynaptic sites, postsynaptic sites, meta information like "uncertain end", low-confidence edges etc., for skeleton text tags, and for the skeleton as a whole.
+
+Well-implemented widgets return copies of the `SkeletonModel` internally representing each skeleton in that widget. To alter the model, you'll have to append it back to the widget. Here is how:
+
+Following from the `SelectionTable` example, now manually add skeletons to it by selecting them in the canvas (click on an existing skeleton node) and then pushing the "Append" button of the Selection Table widget. Then we can get the SkeletonModel instances representing each Skeleton, in this case just one:
+
+    var models = st.getSkeletonModels();
+
+Here, `models` is an Object with skeleton ID as keys and `SkeletonModel` instances as values. To change the visibility of all the skeletons we will change the `selected` field of each, along with all other fields, via the method `setVisible`:
+
+    Object.keys(models).forEach(function(skeleton_id) {
+      models[skeleton_id].setVisible(false);
+    };
+
+To update the SelectionTable, the modified models must be appended back, which won't duplicate them: will simply read the new values of the updated ones and append new ones if any:
+
+    st.append(models);
+
+Now the checkbox of the listed neurons in the Selection Table should have been unticked.
+
+
+## Selecting neurons at random from a list ##
+
+### Select a neuron at random from a list of neurons in a Selection Table ###
 
 Assuming you have a list of neurons in a Selection widget, and at least a subset of them is selected (their checkboxes are ticked):
 
@@ -21,7 +62,7 @@ Assuming you have a list of neurons in a Selection widget, and at least a subset
    TracingTool.goToNearestInNeuronOrSkeleton("skeleton", skid);
 
 
-# Select a neuron at random from a Selection Table, hiding the others #
+### Select a neuron at random from a Selection Table, hiding the others ###
 
 If the Selection Table is linked to a 3D Viewer (as is the default when the 3D Viewer is open), then this will hide all neurons except the one selected at random:
 
@@ -42,7 +83,7 @@ If the Selection Table is linked to a 3D Viewer (as is the default when the 3D V
     selectAtRandom();
 
 
-# Select a neuron at random from a list of neurons that are all annotated with the same annotation #
+### Select a neuron at random from a list of neurons that are all annotated with the same annotation ###
 
 Given the annotation as text, we obtain first its ID from the local cache (which is loaded on startup), and then request from the server the list of neurons along with their associated skeleton IDs:
 

@@ -114,3 +114,22 @@ Given the annotation as text, we obtain first its ID from the local cache (which
           TracingTool.goToNearestInNeuronOrSkeleton("skeleton", skid);
         });
     };
+
+## Get root node positions of skeletons in 3D viewers ##
+
+To print for each 3D viewer a CSV table with the root node position for every skeleton ID, the following function can be used:
+
+    function printRootPositions() {
+      var viewers = WebGLApplication.prototype.instances;
+      for (var wid in viewers) {
+        var w = viewers[wid];
+        console.log("Root nodes for skeletons in widget '" + w.getName() + "'");
+        console.log(["Skeleton ID", "Root X", "Root Y", "Root Z"].join(", "));
+        for (var sid in w.space.content.skeletons) {
+          var skeleton = w.space.content.skeletons[sid];
+          var arbor = skeleton.createArbor();
+          var pos = skeleton.getPositions()[arbor.root];
+          console.log([skeleton.id, pos.x, pos.y, pos.z].join(", "));
+        }
+      }
+    }

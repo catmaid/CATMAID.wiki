@@ -133,3 +133,75 @@ To print for each 3D viewer a CSV table with the root node position for every sk
         }
       }
     }
+
+## Sort skeletons in a Selection Table by number of postsynaptic sites or contributor ##
+
+The "run" function fetches the statistics of each skeleton in a SelectionTable and then sorts them. In the example below we use the "n_post" value in the sorter function, descending, but it could be any value, including e.g. number of nodes contributed by a specific user.
+
+    var run = function() {
+       // Selection Table to be sorted
+       var st = SelectionTable.prototype.getInstances()[0];
+       // Copies of SkeletonModel instances and skeleton IDs in the table
+       var models = st.getSelectedSkeletonModels();
+       var skids = Object.keys(models).map(Number);
+
+       // Array to accumulate results in
+       var skid_json = [];
+
+       // Function to sort the skeletons according to e.g. n_post,
+       // aka the number of postsynaptic sites:
+       var sorter = function(a, b) {
+         var an = a.json.n_post;
+         var bn = b.json.n_post;
+         return an === bn ? 0 : (an < bn ? 1 : -1);
+       };
+
+       // Function to sort the table when having fetch all the data
+       var sortTable = function() {
+        // Sort fetched data
+        skid_json.sort(sorter);
+        // Recreate, sorted, the data structures of the SelectionTable
+        var ids = {};
+        var skeletons = [];
+        for (var i=0; i<skid_json.length; ++i) {
+          var skid = skid_json[i].skid;
+          ids[skid] = i;
+          skeletons.push(models[skid]);
+        }
+        // Replace internal data structures
+        st.skeletons = skeletons;
+        st.skeleton_ids = ids;
+        st.gui.update();
+      };
+
+      // Function to asynchronously fetch statistics for one skeleton from the server
+      var fetch = function(skid, callback) {
+        requestQueue.register(django_url + project.id + '/skeleton/' + skid + '/contributor_statistics', 'POST', {}, function(status, text) {
+          if (200 !== status) return;
+          var json = $.parseJSON(text);
+          if (json.error) return console.log(skid, json.error);
+          callback(skid, json);
+        });
+      };
+
+      // Callback function: accumulate fetched data into skid_json
+      var pusher = function(skid, json) {
+        skid_json.push({skid: skid, json: json});
+
+        // Sort the table when done
+        if (skid_json.length === skids.length) {
+          sortTable();
+        }
+      };
+
+      // Fetch statistics for each skeleton
+      skids.forEach(function(skid) {
+        console.log("fetching " + skid);
+        fetch(skid, pusher);
+      });
+
+    };
+
+
+    run();
+

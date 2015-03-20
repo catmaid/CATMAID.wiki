@@ -252,8 +252,9 @@ Remember, these positions are correct in relative terms, but they are translated
 
 For measurements, though, the translation is irrelevant. For example, to measure the cable length of an arbor you could do:
 
-   var arbor = sk.createArbor(); // an instance of Arbor as defined in Arbor.js
-   var cable = arbor.cableLength(sk.getPositions());
+    // An instance of Arbor as defined in Arbor.js
+    var arbor = sk.createArbor();
+    var cable = arbor.cableLength(sk.getPositions());
 
 The value will be identical to that obtained by the "Measure" button in a Selection widget.
 

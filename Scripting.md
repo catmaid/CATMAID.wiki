@@ -210,3 +210,23 @@ The fetch for statistics returns a JSON object with the data displayed in a dial
 
     run();
 
+
+## Hide or alter the properties of elements in the 3D Viewer ##
+
+The 3D Viewer is coded by the WebGLApplication prototype. The top fields of an instance include the "space" that holds onto the "content", the latter including the map of skeleton IDs vs instances of WebGLApplication.prototype.Skeleton.
+
+A "Skeleton" is an object that holds the geometry (vertices, lines, spheres) and material (color, etc.) of the skeleton that represents a neuron in the 3D Viewer.
+
+One of the members of a Skeleton is the "actor", an object that contains the three kinds of THREE.Line geometry objects: the "neurite" (the cable), the "postsynaptic_to" (a collection of cyan lines, one for each postsynaptic relation), and the "presynaptic_to" (a collection of red lines, one for each presynaptic relation). For the later two, each line starts at a skeleton node and ends at the coordinates of the connector that represents the synapse.
+
+Each of these "Line" is an object (THREE.Line) that extends THREE.Geometry, containing members such as "visible" (used below) and "vertices" (the list of pairs of Vector3 instances, each representing a point in space in calibrated coordinates).
+
+Below, we acquire the first instance of a 3D Viewer, declare a variable "sks" that points to its table of skeleton IDs vs Skeleton instances, and then iterate the latter to set the visibility of its postsynaptic lines to false, hiding them:
+
+    var w = WebGLApplication.prototype.getFirstInstance();
+    var sks = w.space.content.skeletons;
+    Object.keys(sks).forEach(function(skid) {
+      sks[skid].actor.postsynaptic_to.visible = false;
+    });
+    w.space.render();
+

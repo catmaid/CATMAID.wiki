@@ -230,3 +230,56 @@ Below, we acquire the first instance of a 3D Viewer, declare a variable "sks" th
     });
     w.space.render();
 
+
+Given that the geometry is in calibrated coordinates (albeit translated to conform with the coordinate system in WebGL, that has its origin of coordinates at top left), we can retrieve the position of all skeleton nodes by directly reading them from the vertices of the Line object that defines its skeleton. Remember that the Line object is an array of Vector3, where each pair of consecutive Vector3 instances defines an edge of the skeleton (so there's lots of repeats).
+
+
+    var w = WebGLApplication.prototype.getFirstInstance();
+    var sks = w.space.content.skeletons;
+    
+    // The selected skeleton in the 2D canvas
+    var skid = SkeletonAnnotations.getActiveSkeletonId();
+    var sk = sks[skid];
+
+    // Equivalent to the function sk.getPositions(), expanded here for illustration:
+    var positions = {};
+    sk.geometry.neurite.vertices.forEach(function(v) {
+      positions[v.node_id] = v;
+    });
+
+
+Remember, these positions are correct in relative terms, but they are translated. To undo the translation, apply the function "w.space.coordsToUnscaledSpace2" to each "V" (a Vector3).
+
+For measurements, though, the translation is irrelevant. For example, to measure the cable length of an arbor you could do:
+
+   // Obtain an instance of Arbor as defined in Arbor.js
+   var arbor = sk.createArbor();
+
+   var cable = arbor.cableLength(sk.getPositions());
+
+The value will be identical to that obtained by the "Measure" button in a Selection widget.
+
+
+For creative renderings of the 3D Viewer it is useful to know how to modify the transparency of e.g. the spheres that represent the somas of the neurons. The "radiusVolumes" object of the Skeleton instance contains all spheres that result from a skeleton node having a radius larger than zero (and its neighboring nodes not having it over zero, otherwise it would be defined as a cylinder), and these include the somas. The spheres are keyed by skeleton treenode ID.
+
+Here is a script to hide all spheres, including the somas. The spheres for pre- and postsynaptic locations are not included in the "radiusVolumes" but in the "synapticSpheres" object, so the same approach would work for hiding/showing those instead:
+
+    var sks = WebGLApplication.prototype.getFirstInstance().space.content.skeletons;
+    Object.keys(sks).forEach(function(skid) {
+      var sk = sks[skid];
+      Object.keys(sk.radiusVolumes).forEach(function(node_id) {
+        var sphere = sk.radiusVolumes[node_id];
+        sphere.visible = false;
+      });
+    });
+
+If instead of hiding the spheres the goal is to make them transparent, replace this:
+
+    sphere.visible = false;
+
+with this:
+
+    sphere.material.transparent = true;
+    sphere.material.opacity = 0.4;
+
+Note that the "material" contains other properties such as "color", which is an instance of THREE.Color.

@@ -282,3 +282,7 @@ with this:
     sphere.material.opacity = 0.4;
 
 Note that the "material" contains other properties such as "color", which is an instance of THREE.Color.
+
+And finally don't forget to render: either rotate the view with the mouse (or zoom, etc.), or run this:
+
+    w.space.render();

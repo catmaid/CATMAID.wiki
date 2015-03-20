@@ -252,6 +252,7 @@ Remember, these positions are correct in relative terms, but they are translated
 
 For measurements, though, the translation is irrelevant. For example, to measure the cable length of an arbor you could do:
 
+   
    // Obtain an instance of Arbor as defined in Arbor.js
    var arbor = sk.createArbor();
    

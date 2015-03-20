@@ -254,7 +254,7 @@ For measurements, though, the translation is irrelevant. For example, to measure
 
    // Obtain an instance of Arbor as defined in Arbor.js
    var arbor = sk.createArbor();
-
+   
    var cable = arbor.cableLength(sk.getPositions());
 
 The value will be identical to that obtained by the "Measure" button in a Selection widget.

@@ -286,3 +286,35 @@ Note that the "material" contains other properties such as "color", which is an 
 And finally don't forget to render: either rotate the view with the mouse (or zoom, etc.), or run this:
 
     w.space.render();
+
+## Graph widget: select nodes that connect to one or more selected nodes ##
+
+Select one or more nodes in the Graph widget by clicking on it (shift-click to select more than one, or click and drag to draw a box that selects multiple nodes). Then run the following function:
+
+    var selectConnected = function(min_in_synapses, min_out_synapses) {
+      var gg = GroupGraph.prototype.getFirstInstance();
+      var selected = gg.getSelectedSkeletonModels();
+      var skids = Object.keys(selected);
+      if (0 === skids.length) return alert("None selected!");
+      
+      // For each selected node
+      skids.forEach(function(skid) {
+        var node = gg.cy.nodes('#' + skid);
+        var neighbors = node.neighborhood().nodes().toArray();
+        
+        // For each neighbor of a selected node
+        neighbors.forEach(function(neighbor) {
+          var to = neighbor.edgesTo(node);
+          if (to && to.data('weight') >= min_in_synapses) {
+            neighbor.select();
+          }
+          var from = node.edgesTo(neighbor);
+          if (from && from.data('weight') >= min_out_synapses) {
+            neighbor.select();
+          }
+        });
+      });
+    };
+    
+    // Select upstream nodes that make 10 or more synapses onto selected nodes
+    selectConnected(10, 0);

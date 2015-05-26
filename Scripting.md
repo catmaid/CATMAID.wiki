@@ -115,6 +115,19 @@ Given the annotation as text, we obtain first its ID from the local cache (which
         });
     };
 
+
+## Add a list of skeleton IDs to a SelectionTable
+
+We create model without name and with yellow color. The neuron name will be picked up by CATMAID automatically anyway.
+
+    var skids = [16627838, 14898295, 15722008];
+    var models = {};
+    skids.forEach(function(skid) {
+      models[skid] = new SelectionTable.prototype.SkeletonModel(skid, "", new THREE.Color().setRGB(1,1,0));
+    });
+    
+    SelectionTable.prototype.getFirstInstance().append(models);
+
 ## Get root node positions of skeletons in 3D viewers ##
 
 To print for each 3D viewer a CSV table with the root node position for every skeleton ID, the following function can be used:

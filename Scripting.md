@@ -318,3 +318,46 @@ Select one or more nodes in the Graph widget by clicking on it (shift-click to s
     
     // Select upstream nodes that make 10 or more synapses onto selected nodes
     selectConnected(10, 0);
+
+
+## 3D Viewer: find the bounding box of all synapses of all skeletons in the 3D Viewer
+
+    var w = WebGLApplication.prototype.getFirstInstance();
+    var sks = w.space.content.skeletons;
+    
+    // Bounding box of synaptic sites:
+    var box = {x0: Number.MAX_VALUE,
+               y0: Number.MAX_VALUE,
+               z0: Number.MAX_VALUE,
+               x1: -Number.MAX_VALUE,
+               y1: -Number.MAX_VALUE,
+               z1: -Number.MAX_VALUE};
+    
+    // Iterate every skeleton
+    Object.keys(sks).forEach(function(skid) {
+      var sk = sks[skid];
+      // Skip hidden skeletons
+      if (!sk.visible) return;
+      // Iterate over both pre- and postsynaptic sites
+      sk.synapticTypes.forEach(function(type) {
+        // The geometry is an array of even length, where every consecutive
+        // pair of THREE.Vector3 entries defines a line to represent
+        // the relation in space from the skeleton treenode to the connector.
+        var vs = sk.geometry[type].vertices;
+        // Pick the second THREE.Vector3 of the pair describing the line
+        // (the first one is the connector)
+        for (var i=0, l=vs.length; i<l; i+=2) {
+          var v = vs[i+1];
+          // Bring to Stack coordinates (undo the transformation into WebGL space)
+          var p = w.space.coordsToUnscaledSpace(v.x, v.y, v.z);
+          this.x0 = Math.min(this.x0, p[0]);
+          this.y0 = Math.min(this.y0, p[1]);
+          this.z0 = Math.min(this.z0, p[2]);
+          this.x1 = Math.max(this.x1, p[0]);
+          this.y1 = Math.max(this.y1, p[1]);
+          this.z1 = Math.max(this.z1, p[2]);
+        }
+      }, this);
+    }, box);
+    
+    console.log(box);

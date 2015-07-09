@@ -374,3 +374,33 @@ Select one or more nodes in the Graph widget by clicking on it (shift-click to s
     }, box);
     
     console.log(box);
+
+## 3D Viewer: obtain locations of synapses
+
+Exports into a CSV file the location of all synapses of all visible neurons in the 3D Viewer. The first and second columns contain the name of the neuron and whether the synapse is pre- or postsynaptic. The location, in nanometers, is that of the skeleton node involved in the synaptic relation (not of the connector). Modifying the script below to export the connector location is trivial: modify the filtering function to return the odd indices rather than the even ones.
+
+    // Export synapse locations of neurons in a 3D Viewer
+    var readSynapseLocations = function(index) {
+      // Assyme 1-based index if present
+      index = index ? index - 1 : 0;
+      var wa = WebGLApplication.prototype.getInstances()[index];
+      var sks = wa.space.content.skeletons;
+      var ns = NeuronNameService.getInstance();
+
+      var csv = Object.keys(sks)
+        .map(function(skid) { return {sk: sks[skid], name: ns.getName(skid)}; })
+        .filter(function(s) { return s.sk.visible; })
+        .map(function(s) {
+          return s.sk.synapticTypes.map(function(type) {
+            return s.sk.geometry[type].vertices
+              .filter(function(v, i) { return 0 !== i % 2}) // odd indices are nodes, even are connectors
+              .map(function(v) { return wa.space.coordsToUnscaledSpace(v.x, v.y, v.z); })
+              .map(function(v) { return [s.name, type, v[0], v[1], v[2]].join(','); })
+              .join('\n');
+          }).join('\n');
+        }).join('\n');
+
+      saveAs(new Blob([csv], {type : 'text/csv'}), "synapse-coords.csv");
+    };
+
+    readSynapseLocations();

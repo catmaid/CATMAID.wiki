@@ -116,7 +116,7 @@ Given the annotation as text, we obtain first its ID from the local cache (which
     };
 
 
-## Add a list of skeleton IDs to a SelectionTable
+## Add a list of skeleton IDs to a SelectionTable ##
 
 We create model without name and with yellow color. The neuron name will be picked up by CATMAID automatically anyway.
 
@@ -333,7 +333,7 @@ Select one or more nodes in the Graph widget by clicking on it (shift-click to s
     selectConnected(10, 0);
 
 
-## 3D Viewer: find the bounding box of all synapses of all skeletons in the 3D Viewer
+## 3D Viewer: find the bounding box of all synapses of all skeletons in the 3D Viewer ##
 
     var w = WebGLApplication.prototype.getFirstInstance();
     var sks = w.space.content.skeletons;
@@ -404,3 +404,21 @@ Exports into a CSV file the location of all synapses of all visible neurons in t
     };
 
     readSynapseLocations();
+
+
+## Export CSV file with number of postsynaptic sites on the dendritic arbors only ##
+
+First, load a number of neurons into the Graph Widget, select them all and go to the "Subgraphs" tab and push "Axon and dendrite". Then open the console and run this script, which will export a CSV file containing two columns: the name, and the number of postsynaptic sites.
+
+    var csv = gg.cy.nodes().toArray().reduce(function(list, node) {
+      var d = node.data();
+      if (d.label.endsWith('[dendrite]')) {
+        var n_postsynaptic_sites = Object.keys(d.upstream_skids).reduce(function(count, skid) {
+          return count + d.upstream_skids[skid].length;
+        }, 0);
+        list.push(d.label + "," + n_postsynaptic_sites);
+      }
+      return list;
+    }, []).join("\n");
+
+    saveAs(new Blob([csv], {type: 'text/csv'}), "counts of postsynaptic sites on dendrites.csv");

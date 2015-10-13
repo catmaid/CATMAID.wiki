@@ -422,3 +422,50 @@ First, load a number of neurons into the Graph Widget, select them all and go to
     }, []).join("\n");
 
     saveAs(new Blob([csv], {type: 'text/csv'}), "counts of postsynaptic sites on dendrites.csv");
+
+
+## Count number of postsynaptic sites near a skeleton node ##
+
+This script will count the number of postsynaptic sites within an arbitrary cable distance of the active node. It assumes that the 3D Viewer is open, displaying the skeleton to analyze, with the active node belonging to that skeleton.
+
+To visualize the distance covered, choose the shading "near active node" and type in the same distance as below (e.g. 80000 nm) in the "Near active node" field under the "Shading parameters" tab. That same distance you typed in will be used below.
+
+To count presynaptic sites instead, see below where it says "CHANGE to 0 to count presynaptic instead".
+
+
+    var countPostsynapticSitesWithin = function(sk, active_node, max_distance) {
+      var copy = sk.arbor.clone();
+      copy.reroot(active_node);
+      var distances = copy.nodesDistanceTo(
+              copy.root,
+              function(paren, child) {
+                return sk.positions[paren].distanceTo(sk.positions[child])
+              }
+          ).distances;
+      return copy.nodesArray().reduce(function(sum, node) {
+        if (distances[node] > max_distance) return sum;
+        var relations = sk.synapse_map[node];
+        if (!relations) return sum;
+        return relations.reduce(function(s, relation) {
+          return 1 === relation.type ? s + 1 : s; // CHANGE to 0 to count presynaptic instead
+        }, sum);
+      }, 0);
+    };
+
+    var pickArbor = function(WA, skeleton_id) {
+      var sks = WA.space.content.skeletons,
+          sk = sks[skeleton_id];
+      return {arbor: sk.createArbor(),
+              positions: sk.getPositions(),
+              synapse_map: sk.createSynapseMap()};
+    };
+
+    var WA = CATMAID.WebGLApplication.prototype.getFirstInstance();
+
+    countPostsynapticSitesWithin(
+      pickArbor(
+        WA,
+        SkeletonAnnotations.getActiveSkeletonId()),
+      SkeletonAnnotations.getActiveNodeId(),
+      WA.options.distance_to_active_node); // or type a number in nanometers
+

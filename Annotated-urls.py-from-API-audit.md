@@ -1,4 +1,6 @@
 This is annotated with comments from meeting with @tomka on 14 Oct 2015 to review necessity, naming and organization of API endpoints.
+
+This page can be deleted once #1181 is closed.
 ```python
 
 # Add the main index.html page at the root:

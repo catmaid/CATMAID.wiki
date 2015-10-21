@@ -133,7 +133,7 @@ We create model without name and with yellow color. The neuron name will be pick
 To print for each 3D viewer a CSV table with the root node position for every skeleton ID, the following function can be used:
 
     function printRootPositions() {
-      var viewers = WebGLApplication.prototype.instances;
+      var viewers = CATMAID.WebGLApplication.prototype.instances;
       for (var wid in viewers) {
         var w = viewers[wid];
         console.log("Root nodes for skeletons in widget '" + w.getName() + "'");

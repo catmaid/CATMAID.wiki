@@ -11,7 +11,7 @@ In Google Chrome, push shift+control+j (shift+command+j in MacOSX) or go to the 
 Every widget is an object, and the prototype of that object has an `instances` array. For example, open a Selection Table by clicking on its icon that looks like this: ['S']
 ... and then open the Javascript Console, and type:
 
-    var tables = SelectionTable.prototype.getInstances();
+    var tables = CATMAID.SelectionTable.prototype.getInstances();
 
 The `tables` array should contain one single entry:
 
@@ -28,7 +28,7 @@ Well-implemented widgets return copies of the `SkeletonModel` internally represe
 
 Following from the `SelectionTable` example, now manually add skeletons to it by selecting them in the canvas (click on an existing skeleton node) and then pushing the "Append" button of the Selection Table widget. Then we can get the SkeletonModel instances representing each Skeleton, in this case just one:
 
-    var st = SelectionTable.prototype.getInstances()[0];
+    var st = CATMAID.SelectionTable.prototype.getInstances()[0];
     var models = st.getSkeletonModels();
 
 Here, `models` is an Object with skeleton ID as keys and `SkeletonModel` instances as values. To change the visibility of all the skeletons we will change the `selected` field of each, along with all other fields, via the method `setVisible`:
@@ -51,7 +51,7 @@ Now the checkbox of the listed neurons in the Selection Table should have been u
 Assuming you have a list of neurons in a Selection widget, and at least a subset of them is selected (their checkboxes are ticked):
 
     // Assuming it is the first one opened:
-    var st = SelectionTable.prototype.getInstances()[0];
+    var st = CATMAID.SelectionTable.prototype.getInstances()[0];
     
     // List of skeleton IDs
     var skids = st.getSelectedSkeletons();
@@ -68,7 +68,7 @@ Assuming you have a list of neurons in a Selection widget, and at least a subset
 If the Selection Table is linked to a 3D Viewer (as is the default when the 3D Viewer is open), then this will hide all neurons except the one selected at random:
 
     var selectAtRandom = function() {
-        var st = SelectionTable.prototype.getInstances()[0];
+        var st = CATMAID.SelectionTable.prototype.getInstances()[0];
         var models = st.getSkeletonModels();
         var skids = Object.keys(models);
         var skid = skids[Math.floor(Math.random() * skids.length)];
@@ -123,10 +123,10 @@ We create model without name and with yellow color. The neuron name will be pick
     var skids = [16627838, 14898295, 15722008];
     var models = {};
     skids.forEach(function(skid) {
-      models[skid] = new SelectionTable.prototype.SkeletonModel(skid, "", new THREE.Color().setRGB(1,1,0));
+      models[skid] = new CATMAID.SelectionTable.prototype.SkeletonModel(skid, "", new THREE.Color().setRGB(1,1,0));
     });
     
-    SelectionTable.prototype.getFirstInstance().append(models);
+    CATMAID.SelectionTable.prototype.getFirstInstance().append(models);
 
 ## Get root node positions of skeletons in 3D viewers ##
 
@@ -158,7 +158,7 @@ The fetch for statistics returns a JSON object with the data displayed in a dial
 
     var run = function() {
        // Selection Table to be sorted
-       var st = SelectionTable.prototype.getInstances()[0];
+       var st = CATMAID.SelectionTable.prototype.getInstances()[0];
        // Copies of SkeletonModel instances and skeleton IDs in the table
        var models = st.getSelectedSkeletonModels();
        var skids = Object.keys(models).map(Number);

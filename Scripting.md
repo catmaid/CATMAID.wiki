@@ -236,7 +236,7 @@ Each of these "Line" is an object (THREE.Line) that extends THREE.Geometry, cont
 
 Below, we acquire the first instance of a 3D Viewer, declare a variable "sks" that points to its table of skeleton IDs vs Skeleton instances, and then iterate the latter to set the visibility of its postsynaptic lines to false, hiding them:
 
-    var w = WebGLApplication.prototype.getFirstInstance();
+    var w = CATMAID.WebGLApplication.prototype.getFirstInstance();
     var sks = w.space.content.skeletons;
     Object.keys(sks).forEach(function(skid) {
       sks[skid].actor.postsynaptic_to.visible = false;
@@ -247,7 +247,7 @@ Below, we acquire the first instance of a 3D Viewer, declare a variable "sks" th
 Given that the geometry is in calibrated coordinates (albeit translated to conform with the coordinate system in WebGL, that has its origin of coordinates at top left), we can retrieve the position of all skeleton nodes by directly reading them from the vertices of the Line object that defines its skeleton. Remember that the Line object is an array of Vector3, where each pair of consecutive Vector3 instances defines an edge of the skeleton (so there's lots of repeats).
 
 
-    var w = WebGLApplication.prototype.getFirstInstance();
+    var w = CATMAID.WebGLApplication.prototype.getFirstInstance();
     var sks = w.space.content.skeletons;
     
     // The selected skeleton in the 2D canvas
@@ -276,7 +276,7 @@ For creative renderings of the 3D Viewer it is useful to know how to modify the 
 
 Here is a script to hide all spheres, including the somas. The spheres for pre- and postsynaptic locations are not included in the "radiusVolumes" but in the "synapticSpheres" object, so the same approach would work for hiding/showing those instead:
 
-    var sks = WebGLApplication.prototype.getFirstInstance().space.content.skeletons;
+    var sks = CATMAID.WebGLApplication.prototype.getFirstInstance().space.content.skeletons;
     Object.keys(sks).forEach(function(skid) {
       var sk = sks[skid];
       Object.keys(sk.radiusVolumes).forEach(function(node_id) {
@@ -335,7 +335,7 @@ Select one or more nodes in the Graph widget by clicking on it (shift-click to s
 
 ## 3D Viewer: find the bounding box of all synapses of all skeletons in the 3D Viewer ##
 
-    var w = WebGLApplication.prototype.getFirstInstance();
+    var w = CATMAID.WebGLApplication.prototype.getFirstInstance();
     var sks = w.space.content.skeletons;
     
     // Bounding box of synaptic sites:
@@ -383,7 +383,7 @@ Exports into a CSV file the location of all synapses of all visible neurons in t
     var readSynapseLocations = function(index) {
       // Assyme 1-based index if present
       index = index ? index - 1 : 0;
-      var wa = WebGLApplication.prototype.getInstances()[index];
+      var wa = CATMAID.WebGLApplication.prototype.getInstances()[index];
       var sks = wa.space.content.skeletons;
       var ns = NeuronNameService.getInstance();
 

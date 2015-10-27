@@ -60,7 +60,7 @@ Assuming you have a list of neurons in a Selection widget, and at least a subset
     var skid = skids[Math.floor(Math.random() * skids.length)];
     
     // Select the skeleton in the canvas
-    TracingTool.goToNearestInNeuronOrSkeleton("skeleton", skid);
+    CATMAID.TracingTool.goToNearestInNeuronOrSkeleton("skeleton", skid);
 
 
 ### Select a neuron at random from a Selection Table, hiding the others ###
@@ -73,7 +73,7 @@ If the Selection Table is linked to a 3D Viewer (as is the default when the 3D V
         var skids = Object.keys(models);
         var skid = skids[Math.floor(Math.random() * skids.length)];
         console.log("Picking: ", skid);
-        TracingTool.goToNearestInNeuronOrSkeleton("skeleton", skid);
+        CATMAID.TracingTool.goToNearestInNeuronOrSkeleton("skeleton", skid);
         // Leave selected only skid
         Object.keys(models).forEach(function(id) {
             models[id].setVisible(id == skid);
@@ -111,7 +111,7 @@ Given the annotation as text, we obtain first its ID from the local cache (which
           });
           var skid = skids[Math.floor(Math.random() * skids.length)];
           console.log("Picking: ", skid);
-          TracingTool.goToNearestInNeuronOrSkeleton("skeleton", skid);
+          CATMAID.TracingTool.goToNearestInNeuronOrSkeleton("skeleton", skid);
         });
     };
 

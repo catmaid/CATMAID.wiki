@@ -17,6 +17,10 @@ The `tables` array should contain one single entry:
 
     var st = tables[0];
 
+Alternatively, the focused widget (the one with a blue status bar above it) can always be quickly accessed for convenience:
+
+    var st = CATMAID.front();
+
 
 ## All widgets that list skeletons extend SkeletonSource ##
 

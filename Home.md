@@ -1,3 +1,5 @@
 Welcome to the CATMAID wiki!
 
-At the moment this is just a convenient place to put [[Instructions for Tracing Neurons]].
+For general CATMAID documentation refer to [catmaid.org](http://catmaid.org).
+
+For help interacting with the CATMAID client from the browser console, see the [[scripting wiki|Scripting]].

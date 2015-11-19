@@ -1,17 +1,15 @@
-Tile Source Type 1
-------------------
-See [this paper](http://bioinformatics.oxfordjournals.org/content/25/15/1984.full.pdf+html) for the folder name and file name convention
+# NOTE
+**This is legacy documentation. For current documentation see [tile source conventions on catmaid.org](http://catmaid.readthedocs.org/en/stable/tile_sources.html).**
 
-Tile Source Type 2
-------------------
+### Tile Source Type 2
 This document describes the ongoing, proof-of-concept to use arbitary TileServers other than the pre-specified tile server in CATMAID. A proof-of-concept implementation using Ilastik (with Volumina & LazyFlow) is in development [here](https://github.com/ilastik/volumina/tree/server).
 
 Authors: Bernhard Kausler, Stephan Gerhard
 
-## Retrieving Stack Metadata
+#### Retrieving Stack Metadata
 > Default URL: /metadata
 
-### JSON to retrieve from GET request
+##### JSON to retrieve from GET request
 To be implemented as a Django-view that depending on the tile_source_type, fetches from the CATMAID database stack metadata, or from the TileServer
 
 
@@ -35,10 +33,10 @@ To be implemented as a Django-view that depending on the tile_source_type, fetch
 
 > **min_zoom_level** default: -1 (do we need this?)
 
-## Retrieving Tiles
+#### Retrieving Tiles
 > Default URL: /
 
-### JSON convention of GET request
+##### JSON convention of GET request
 
 > **x** x location in what volumina calls physical coordinates, i.e. the second axis axis of a (t,x,y,z,c) dataset
 
@@ -56,12 +54,12 @@ To be implemented as a Django-view that depending on the tile_source_type, fetch
 
 > **col** e.g. set to 'x' to mean that the column axis (from top-left to top-right) uses the forth axis of the dataset
 
-## Uploading Labels
+#### Uploading Labels
 > Default URL: /labelupload
 
 The labeled pixels (RGBA) within a field-of-view need to be uploaded to the TileServer and integrated in the appropriate data store (e.g. HDF5 dataset for labels) or used for prediction. The definition of the field-of-view is similar to the definition of the tiles. It basically defines a shape and position that can be used to index into HDF5 datasets.
 
-### JSON convention for POST request
+##### JSON convention for POST request
 > **x** x location in what volumina calls physical coordinates, i.e. the second axis axis of a (t,x,y,z,c) dataset
 
 > **y** y location in what volumina calls physical coordinates, i.e. the third axis axis of a (t,x,y,z,c) dataset
@@ -96,7 +94,3 @@ The labeled pixels (RGBA) within a field-of-view need to be uploaded to the Tile
             "color": 'rgb(0,0,255)',
             "id": 3
         }
-
-Tile Source Type 3
-------------------
-Serve image data tiles directly from an HDF5 file through the Django-backend.

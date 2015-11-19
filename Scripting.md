@@ -94,7 +94,7 @@ Given the annotation as text, we obtain first its ID from the local cache (which
 
     var selectAtRandom = function(annotation) {
       if (!annotation) return alert("What annotation?");
-      var annot = annotations.annotation_ids[annotation];
+      var annot = CATMAID.annotations.annotation_ids[annotation];
       if (!annot) return alert("Invalid annotation");
       var request = function(url, post, callback) {
         requestQueue.register(
@@ -107,8 +107,8 @@ Given the annotation as text, we obtain first its ID from the local cache (which
           });
       };
       request(
-        "/neuron/query-by-annotations",
-        {neuron_query_by_annotation: [annot]},
+        "/annotations/query-targets",
+        {annotated_with: [annot]},
         function(json) {
           var skids = json.entities.map(function(e) {
             return e.skeleton_ids[0];

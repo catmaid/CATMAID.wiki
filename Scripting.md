@@ -127,7 +127,7 @@ We create model without name and with yellow color. The neuron name will be pick
     var skids = [16627838, 14898295, 15722008];
     var models = {};
     skids.forEach(function(skid) {
-      models[skid] = new CATMAID.SelectionTable.prototype.SkeletonModel(skid, "", new THREE.Color().setRGB(1,1,0));
+      models[skid] = new CATMAID.SkeletonModel(skid, "", new THREE.Color().setRGB(1,1,0));
     });
     
     CATMAID.SelectionTable.prototype.getFirstInstance().append(models);

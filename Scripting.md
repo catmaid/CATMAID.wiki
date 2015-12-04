@@ -410,6 +410,39 @@ Exports into a CSV file the location of all synapses of all visible neurons in t
     readSynapseLocations();
 
 
+
+## Count number of postsynaptic sites on a fraction of a neuron ##
+
+For example, the number of postsynaptic sites on the dendrite.
+
+First, add the neuron to the Graph widget, select it, got to the "Subgraphs" tab and split it with "Axon and dendrite" (any other splitting would work too).
+
+Then, assuming there is only one Graph widget open, run this script:
+
+    var gg = CATMAID.GroupGraph.prototype.getFirstInstance();
+
+    gg.cy.nodes().each(function(i, node) {
+      if (node.selected()) {
+        var props = node.data();
+        var us = props.upstream_skids;
+        if (!us) {
+          console.log("Ignoring unsplit neuron " + props.label);
+          return;
+        }
+        var count_post = 0;
+        Object.keys(us).forEach(function(skid) {
+          count_post += us[skid].length;
+        });
+        console.log(props.label + ": " + count_post);
+      }
+    });
+
+What the above does:
+ 1. Find the selected node(s), which represents a fraction of the neuron.
+ 2. Look into its properties ("props"), which, for split neurons only, contains two maps: the "upstream_skids" and the "downstream_skids". These are normally used for growing the neuron (i.e. loading its partners). The maps are made of treenode IDs (the skeleton nodes) as keys and arrays of partner skeleton IDs at that node.
+ 3. Sum the lengths of all the arrays, as the means to count the number of postsynaptic sites.
+ 4. Print it to the console.
+
 ## Export CSV file with number of postsynaptic sites on the dendritic arbors only ##
 
 First, load a number of neurons into the Graph Widget, select them all and go to the "Subgraphs" tab and push "Axon and dendrite". Then open the console and run this script, which will export a CSV file containing two columns: the name, and the number of postsynaptic sites.
@@ -473,35 +506,3 @@ To count presynaptic sites instead, see below where it says "CHANGE to 0 to coun
       SkeletonAnnotations.getActiveNodeId(),
       WA.options.distance_to_active_node); // or type a number in nanometers
 
-
-## Count number of postsynaptic sites on a fraction of a neuron ##
-
-For example, the number of postsynaptic sites on the dendrite.
-
-First, add the neuron to the Graph widget, select it, got to the "Subgraphs" tab and split it with "Axon and dendrite" (any other splitting would work too).
-
-Then, assuming there is only one Graph widget open, run this script:
-
-    var gg = CATMAID.GroupGraph.prototype.getFirstInstance();
-
-    gg.cy.nodes().each(function(i, node) {
-      if (node.selected()) {
-        var props = node.data();
-        var us = props.upstream_skids;
-        if (!us) {
-          console.log("Ignoring unsplit neuron " + props.label);
-          return;
-        }
-        var count_post = 0;
-        Object.keys(us).forEach(function(skid) {
-          count_post += us[skid].length;
-        });
-        console.log(props.label + ": " + count_post);
-      }
-    });
-
-What the above does:
- 1. Find the selected node(s), which represents a fraction of the neuron.
- 2. Look into its properties ("props"), which, for split neurons only, contains two maps: the "upstream_skids" and the "downstream_skids". These are normally used for growing the neuron (i.e. loading its partners). The maps are made of treenode IDs (the skeleton nodes) as keys and arrays of partner skeleton IDs at that node.
- 3. Sum the lengths of all the arrays, as the means to count the number of postsynaptic sites.
- 4. Print it to the console.

@@ -506,3 +506,20 @@ To count presynaptic sites instead, see below where it says "CHANGE to 0 to coun
       SkeletonAnnotations.getActiveNodeId(),
       WA.options.distance_to_active_node); // or type a number in nanometers
 
+## Change the function for defining the width of an edge in the Graph widget ##
+
+The Graph widget displays edges between nodes with a width that is a function of the number of synapses from one node (the presynaptic neuron) to the other (the postsynaptic neuron). The default function is the square root ("sqrt"), and can be changed in the properties dialog (in the Main tab). Other functions listed are the identity (linear), the log and the log in base 10.
+
+To change this function, one way to do it is to replace the GroupGraph's edgeWidthFn, like this:
+
+    var gg = CATMAID.GroupGraph.prototype.getFirstInstance();
+    gg.edgeWidthFn = function() {
+      return function(n_synapses) {
+        // A function with a profile intermediate between sqrt and log.
+        // Search Google for: "sqrt(x), sqrt(x) / 1.5, log(x)" to see them plotted.
+        return Math.sqrt(n_synapses) / 1.5;
+      };
+    };
+
+Now, push the "Refresh" button, and the edges will be recomputed using the function above. Note that this change is not permanent, and will only affect the one instance of GroupGraph altered (the first opened Graph widget, in this case).
+

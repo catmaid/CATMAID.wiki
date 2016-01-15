@@ -521,5 +521,5 @@ To change this function, one way to do it is to replace the GroupGraph's edgeWid
       };
     };
 
-Now, push the "Refresh" button, and the edges will be recomputed using the function above. Note that this change is not permanent, and will only affect the one instance of GroupGraph altered (the first opened Graph widget, in this case).
+Now, push the "Refresh" button, and the edges will be recomputed using the function above. Note that this change is not permanent, and will only affect the one instance of GroupGraph altered (the first opened Graph widget, in this case). And also note that the internal property (e.g. "sqrt", etc.) will be ignored, being always replaced by the function above.
 

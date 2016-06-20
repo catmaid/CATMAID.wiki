@@ -389,7 +389,7 @@ Exports into a CSV file the location of all synapses of all visible neurons in t
       index = index ? index - 1 : 0;
       var wa = CATMAID.WebGLApplication.prototype.getInstances()[index];
       var sks = wa.space.content.skeletons;
-      var ns = NeuronNameService.getInstance();
+      var ns = CATMAID.NeuronNameService.getInstance();
 
       var csv = Object.keys(sks)
         .map(function(skid) { return {sk: sks[skid], name: ns.getName(skid)}; })

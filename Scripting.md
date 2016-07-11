@@ -398,8 +398,7 @@ Exports into a CSV file the location of all synapses of all visible neurons in t
           return s.sk.synapticTypes.map(function(type) {
             return s.sk.geometry[type].vertices
               .filter(function(v, i) { return 0 !== i % 2}) // odd indices are nodes, even are connectors
-              .map(function(v) { return wa.space.coordsToUnscaledSpace(v.x, v.y, v.z); })
-              .map(function(v) { return [s.name, type, v[0], v[1], v[2]].join(','); })
+              .map(function(v) { return [s.name, type, v.x, v.y, v.z].join(','); })
               .join('\n');
           }).join('\n');
         }).join('\n');

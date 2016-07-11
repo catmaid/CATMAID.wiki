@@ -236,7 +236,7 @@ A "Skeleton" is an object that holds the geometry (vertices, lines, spheres) and
 
 One of the members of a Skeleton is the "actor", an object that contains the three kinds of THREE.Line geometry objects: the "neurite" (the cable), the "postsynaptic_to" (a collection of cyan lines, one for each postsynaptic relation), and the "presynaptic_to" (a collection of red lines, one for each presynaptic relation). For the later two, each line starts at a skeleton node and ends at the coordinates of the connector that represents the synapse.
 
-Each of these "Line" is an object (THREE.Line) that extends THREE.Geometry, containing members such as "visible" (used below) and "vertices" (the list of pairs of Vector3 instances, each representing a point in space in calibrated coordinates).
+Each of these "Line" is an object (THREE.Line) that extends THREE.Geometry, containing members such as "visible" (used below) and "vertices" (the list of pairs of Vector3 instances, each representing a point in space in project coordinates).
 
 Below, we acquire the first instance of a 3D Viewer, declare a variable "sks" that points to its table of skeleton IDs vs Skeleton instances, and then iterate the latter to set the visibility of its postsynaptic lines to false, hiding them:
 
@@ -248,7 +248,7 @@ Below, we acquire the first instance of a 3D Viewer, declare a variable "sks" th
     w.space.render();
 
 
-Given that the geometry is in calibrated coordinates (albeit translated to conform with the coordinate system in WebGL, that has its origin of coordinates at top left), we can retrieve the position of all skeleton nodes by directly reading them from the vertices of the Line object that defines its skeleton. Remember that the Line object is an array of Vector3, where each pair of consecutive Vector3 instances defines an edge of the skeleton (so there's lots of repeats).
+Given that the geometry is in project coordinates, we can retrieve the position of all skeleton nodes by directly reading them from the vertices of the Line object that defines its skeleton. Remember that the Line object is an array of Vector3, where each pair of consecutive Vector3 instances defines an edge of the skeleton (so there's lots of repeats).
 
 
     var w = CATMAID.WebGLApplication.prototype.getFirstInstance();
@@ -265,9 +265,7 @@ Given that the geometry is in calibrated coordinates (albeit translated to confo
     });
 
 
-Remember, these positions are correct in relative terms, but they are translated. To undo the translation, apply the function "w.space.coordsToUnscaledSpace2" to each "V" (a Vector3).
-
-For measurements, though, the translation is irrelevant. For example, to measure the cable length of an arbor you could do:
+To measure the cable length of an arbor you could do:
 
     // An instance of Arbor as defined in Arbor.js
     var arbor = sk.createArbor();

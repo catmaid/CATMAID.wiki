@@ -307,7 +307,7 @@ And finally don't forget to render: either rotate the view with the mouse (or zo
 Select one or more nodes in the Graph widget by clicking on it (shift-click to select more than one, or click and drag to draw a box that selects multiple nodes). Then run the following function:
 
     var selectConnected = function(min_in_synapses, min_out_synapses) {
-      var gg = GroupGraph.prototype.getFirstInstance();
+      var gg = CATMAID.GroupGraph.prototype.getFirstInstance();
       var selected = gg.getSelectedSkeletonModels();
       var skids = Object.keys(selected);
       if (0 === skids.length) return alert("None selected!");

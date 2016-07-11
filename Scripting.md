@@ -362,15 +362,13 @@ Select one or more nodes in the Graph widget by clicking on it (shift-click to s
         // Pick the second THREE.Vector3 of the pair describing the line
         // (the first one is the connector)
         for (var i=0, l=vs.length; i<l; i+=2) {
-          var v = vs[i+1];
-          // Bring to Stack coordinates (undo the transformation into WebGL space)
-          var p = w.space.coordsToUnscaledSpace(v.x, v.y, v.z);
-          this.x0 = Math.min(this.x0, p[0]);
-          this.y0 = Math.min(this.y0, p[1]);
-          this.z0 = Math.min(this.z0, p[2]);
-          this.x1 = Math.max(this.x1, p[0]);
-          this.y1 = Math.max(this.y1, p[1]);
-          this.z1 = Math.max(this.z1, p[2]);
+          var v = vs[i+1]; // v is in project coordinates (nanometers)
+          this.x0 = Math.min(this.x0, v.x);
+          this.y0 = Math.min(this.y0, v.y);
+          this.z0 = Math.min(this.z0, v.z);
+          this.x1 = Math.max(this.x1, v.x);
+          this.y1 = Math.max(this.y1, v.y);
+          this.z1 = Math.max(this.z1, v.z);
         }
       }, this);
     }, box);

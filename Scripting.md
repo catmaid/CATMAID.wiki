@@ -559,3 +559,84 @@ To change this function, one way to do it is to replace the GroupGraph's edgeWid
 
 Now, push the "Refresh" button, and the edges will be recomputed using the function above. Note that this change is not permanent, and will only affect the one instance of GroupGraph altered (the first opened Graph widget, in this case). And also note that the internal property (e.g. "sqrt", etc.) will be ignored, being always replaced by the function above.
 
+
+## Sort by name neuron nodes within a circular graph layout in the Graph widget ##
+
+If you add a number of neurons to the Graph widget, each will be represented by a node. In the "Graph" tab there's a pulldown menu listing different types of graph layouts. Select the "circle", push "Re-layout", and now observe how nodes are sorted at random.
+
+To sort nodes along the circle by name, run this script:
+
+
+    /* Starting from a circular node layout in the Graph widget, 
+     * sort nodes by their text label starting from the top.
+     * Performs binary sorting, so e.g. "MBE11a" will appear before "MBE2a".
+     * To define a custom sorting, this could be done by providing an object that
+     * defines a mapping between node labels and node index, and use it
+     * to look up the index within the sort function, to compare indices instead of labels.
+     * 
+     * Albert Cardona - 20160713
+     */
+    (function() {
+      var g = CATMAID.GroupGraph.prototype.getFirstInstance();
+
+      // A list of nodes
+      var nodes = g.cy.nodes().toArray();
+
+      // Sort by label
+      nodes.sort(function(node1, node2) {
+        var label1 = node1.data("label");
+        var label2 = node2.data("label");
+        return label1 < label2 ? -1 : 1;
+      });
+
+      // Find bounding box of current node coordinates
+      var mm = nodes.reduce(function(mm, node) {
+        var pos = node.position();
+        mm.minX = Math.min(mm.minX, pos.x);
+        mm.minY = Math.min(mm.minY, pos.y);
+        mm.maxX = Math.max(mm.maxX, pos.x);
+        mm.maxY = Math.max(mm.maxY, pos.y);
+        return mm;
+      }, {minX: Number.MAX_VALUE,
+          minY: Number.MAX_VALUE,
+          maxX: 0,
+          maxY: 0});
+
+      // Center of bounding box and radius
+      var radius = (mm.maxX - mm.minX) / 2;
+      var cx = mm.minX + radius;
+      var cy = mm.minY + radius;
+      // Angle increment, in radians: defines the direction of rotation of node layout.
+      // (Make it negative to rotate clockwise.)
+      var inc = (2 * Math.PI) / nodes.length;
+      // Starting point in the circle: at the top (12 o'clock).
+      var offset = Math.PI / 2;
+
+      // Layout nodes by increasing angle from 0 to 2 * Math.PI
+      nodes.forEach((node, i) => node.position({x: cx + Math.cos(offset + i * inc) * radius,
+                                                y: cy + Math.sin(offset + i * inc) * radius}));
+
+    })();
+
+
+If you'd rather sort them following a specific order, create a map relating the node labels with their index in a list, like this:
+
+    var table = {"DAN-a1": 0,
+                 "DAN-a2": 1,
+                 "DAN-b1": 2,
+                 ...
+                };
+
+
+... and then modify the sort function above to get these indices:
+
+
+      // Sort by label
+      nodes.sort(function(node1, node2) {
+        var label1 = node1.data("label");
+        var label2 = node2.data("label");
+        var index1 = table[label1];
+        var index2 = table[label2];
+        return index1 < index2 ? -1 : 1;
+      });
+

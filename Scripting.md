@@ -151,6 +151,47 @@ To print for each 3D viewer a CSV table with the root node position for every sk
       }
     }
 
+## Print the Strahler index distribution of all neurons in 3D viewers
+
+The following can be used to print a Strahler index distribution per skeleton for all skeletons in all open 3D viewers. A Strahler distribution is the number of segments for each Strahler number in a given skeleton.
+
+```
+function printStrahlerDistributionFrom3DViewer() {
+  var viewers = CATMAID.WebGLApplication.prototype.instances;
+  for (var wid in viewers) {
+    var w = viewers[wid];
+    console.log("Strahler distribution for skeletons in widget '" + w.getName() + "'");
+    for (var sid in w.space.content.skeletons) {
+      var skeleton = w.space.content.skeletons[sid];
+      var arbor = skeleton.createArbor();
+      // We only care about the topology, therefore create a new working arbor
+      // that only contains the root, branches and leafs.
+      var topoArbor = arbor.topologicalCopy();
+      // Get Strahler numbers for nodes of topology arbor and build distribution
+      var strahlerNumbers = topoArbor.strahlerAnalysis();
+      var distribution = {};
+      var maxStrahler = strahlerNumbers[topoArbor.root];
+      for (var nodeId in strahlerNumbers) {
+        var s = strahlerNumbers[nodeId];
+        if (s in distribution) {
+          ++distribution[s]
+        } else {
+          distribution[s] = 1;
+        }
+      }
+      // The count of the root strahler numnber has to be reduced by one,
+      // because the Strahler number is associated with the edge to the parent,
+      // which the root node doesn't have.
+      --distribution[maxStrahler];
+
+      console.log("Strahler distribution for Skeleton #" + sid, distribution);
+    }
+  }
+}
+
+printStrahlerDistributionFrom3DViewer();
+```
+
 ## Sort skeletons in a Selection Table by number of postsynaptic sites or contributor ##
 
 The "run" function fetches the statistics of each skeleton in a SelectionTable and then sorts them. In the example below we use the "n_post" value in the sorter function, descending, but it could be any value, including e.g. number of nodes contributed by a specific user.

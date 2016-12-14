@@ -497,6 +497,49 @@ First, load a number of neurons into the Graph Widget, select them all and go to
     saveAs(new Blob([csv], {type: 'text/csv'}), "counts of postsynaptic sites on dendrites.csv");
 
 
+The above can also be done in the 3D Viewer, when using the "axon and dendrite" coloring mode. When an arbor cannot be split, it is rendered in dark grey color in the 3D Viewer, and the code below will list its total number of postsynaptic sites.
+
+The code below exports to a CSV file with 3 columns: the neuron name, the number of postsynaptic sites on the dendrite and the total number of postsynaptic sites.
+
+This script can easily be modified to count postsynaptic sites on the axon, or presynaptic sites on the dendrite or the axon. Note that the number of presynaptic sites is that of presynaptic relations to connectors, so with polyadic synapses it will be smaller than the total number of output synapses.
+
+    // Assumes the 3D Viewer uses the "axon and dendrite" coloring mode.
+    
+    (function() {
+      "use strict";
+      var w = CATMAID.WebGLApplication.prototype.getFirstInstance();
+      var sks = w.space.content.skeletons;
+      
+      var nns = CATMAID.NeuronNameService.getInstance();
+      
+      var csv = Object.keys(sks).reduce(function(rows, skid) {
+        var skeleton = sks[skid];
+        var vs = skeleton.geometry["postsynaptic_to"].vertices;
+        var row = ['"' + nns.getName(skid) + '"', null, vs.length / 2];
+        
+        if (skeleton.axon) {
+          var axonic = skeleton.axon.nodes();
+          var count = 0;
+          for (var i=1; i<vs.length; i+=2) {
+            // If not in the axon, it's in the dendrite
+            if (!axonic[vs[i].node_id]) {
+              count += 1;
+            }
+          }
+          row[1] = count;
+        } else {
+          // Axon was not computable: count them all
+          console.log("WARNING, unsplittable neuron: " + row[0]);
+          row[1] = row[2];
+        }
+        rows.push(row.join(','));
+        return rows;
+      }, [["neuron_name", "dendritic_postsynaptic_sites", "total_postsynaptic_sites"]]);
+      
+      saveAs(new Blob([csv.join('\n')], {type: 'text/csv'}), "dendritic_postsynaptic_counts.csv");
+    })();
+
+
 ## Count number of postsynaptic sites near a skeleton node ##
 
 This script will count the number of postsynaptic sites within an arbitrary cable distance of the active node. It assumes that the 3D Viewer is open, displaying the skeleton to analyze, with the active node belonging to that skeleton.

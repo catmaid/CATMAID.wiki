@@ -585,6 +585,74 @@ To count presynaptic sites instead, see below where it says "CHANGE to 0 to coun
       SkeletonAnnotations.getActiveNodeId(),
       WA.options.distance_to_active_node); // or type a number in nanometers
 
+## Count the number of presynaptic sites and the number of presynaptic connectors on an axon ##
+
+The set of skeleton nodes belonging to the axon are computed using the same algorithm that generates the "axon and dendrite" coloring mode in the 3D Viewer.
+
+First load some neurons into the 3D Viewer, then run the script below.
+
+    w = CATMAID.WebGLApplication.prototype.getFirstInstance();
+    sks = w.space.content.skeletons;
+
+    skeleton_ids = Object.keys(sks);
+
+    fetchSkeletons(
+      skeleton_ids,
+      function(skid) {
+        // Fetch only the synapses
+        return django_url + project.id + '/' + skid
+               + '/0/1/0/compact-arbor'; },
+      function(skid) { return {}; },
+      function(skid, json) {
+        // How to read the json[1] array containing all presynaptic and postsynaptic connections:
+        // row[0]: the treenode ID of this skeleton
+        // row[1]: the confidence in the relation from this skeleton treenode to connector
+        // row[2]: the connector ID
+        // row[3]: the confidence in the relation from the connector to the treenode in the partner skeleton
+        // row[4]: the treenode ID of the partner skeleton
+        // row[5]: the partner skeleton ID
+        // row[6]: relation between this skeleton treenode and the connector (0 for presynaptic and 1 for postsynaptic)
+        // row[7]: relation between the connector and the partner skeleton treenode (0 for presynaptic and 1 for postsynaptic)
+
+        // Find the skeleton nodes that belong to the axon
+        var axon = sks[skid].splitByFlowCentrality(json);
+        var axon_nodes = axon.nodes();
+        var axon_node_count = Object.keys(axon_nodes).length;
+        var total_node_count = sks[skid].geometry["neurite"].vertices.length / 2;
+        
+        console.log("Number of nodes in axon: ", axon_node_count);
+        console.log("Number of nodes in dendrite: ", total_node_count - axon_node_count);
+
+        var ap = new CATMAID.ArborParser();
+        ap.arbor = sks[skid].createArbor();
+        ap.synapses(json[1]); // pass only the array with one connection per entry
+
+        console.log("Total number of output connectors", ap.n_output_connectors);
+        console.log("Total number of input connectors", ap.n_output_connectors);
+
+        var axon_n_output_synapses = json[1].filter(function(row) {
+          return 0 == row[6] && row[0] in axon_nodes; }
+        ).length;
+        console.log("Number of output synapses in the axon:", axon_n_output_synapses);
+
+        var axon_output_connectors = json[1].reduce(function(set, row) {
+          if (0 == row[6] && row[0] in axon_nodes) {
+            set[row[2]] = true;
+          }
+          return set;
+        }, {});
+        console.log("Number of output connectors in the axon:", Object.keys(axon_output_connectors).length);
+
+      },
+      function(skid) {
+        console.log("Could not load", skid);
+      },
+      function() {
+        console.log("done");
+      });
+
+
+
 ## Change the function for defining the width of an edge in the Graph widget ##
 
 The Graph widget displays edges between nodes with a width that is a function of the number of synapses from one node (the presynaptic neuron) to the other (the postsynaptic neuron). The default function is the square root ("sqrt"), and can be changed in the properties dialog (in the Main tab). Other functions listed are the identity (linear), the log and the log in base 10.

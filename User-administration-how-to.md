@@ -57,7 +57,7 @@ Object permissions can be set for users or for groups.
 It is convenient to use groups here: this way, new users need only be added to the correct group.
 
 The important permissions for most users are "can browse projects" (i.e. see annotations), "can annotate projects" (i.e. add reconstructions of their own), and "can annotate project using API token".
-This last is split out because it is much easier for software with a simple bug to do a lot of damage than it is for an human with an errant mouse.
+This last is split out because software with a simple bug to do a lot more damage more quickly than a human with an errant mouse.
 "browse" is enough for users to fetch data through the API.
 
 It is recommended to create groups with a naming scheme like `$YOURPROJECT-browser`, `$YOURPROJECT-annotator`, and `$YOURPROJECT-api`, set the correct object permissions for that project, and then add users to the groups as necessary.

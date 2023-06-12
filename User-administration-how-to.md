@@ -2,6 +2,10 @@
 
 Instances managed by the catmaid org tend to be protected by CATMAID's own authentication, and [HTTP basic authentication](https://developer.mozilla.org/en-US/docs/Web/HTTP/Authentication#basic_authentication_scheme).
 
+In a couple of situations, admins need to set passwords.
+By preference, have the user type in their password at the admin's keyboard during the process.
+Otherwise, randomly generate a password and send it to them over a separate (ideally personal, encrypted) channel so that it does not appear alongside any context of where it's used.
+
 ## HTTP basic authentication
 
 We use `htpasswd` to maintain a user database as a file. In nginx, you can restrict access to particular locations to users in this database by adding this to your `location` block:
@@ -15,7 +19,7 @@ Add a user to the database with `sudo htpasswd /path/to/db new_user`.
 Delete a user with the `-D` switch.
 
 These passwords are set by the admin of the host server; NOT by the admin of the CATMAID instance.
-Users cannot change this password.
+Users cannot change this password, so use a human-memorable random generator like [correcthorsebatterystaple](https://www.correcthorsebatterystaple.net).
 These passwords are transmitted in plain text (base64-encoded) - users should be reminded that while they technically shouldn't duplicate passwords in general, they *really*, ***really*** shouldn't here.
 
 ## CATMAID authentication
@@ -35,7 +39,8 @@ When manually creating a group, ignore the "Permissions" block.
 
 ### Creating users
 
-Go to Users -> Add user, set the username (easily identifiable makes it much easier to administrate) and password (use a generator like [correcthorsebatterystaple](https://www.correcthorsebatterystaple.net)).
+Go to Users -> Add user, set the username (easily identifiable makes it much easier to administrate) and password.
+Users should change this password as soon as they log in; encourage them to do so by making the temporary password very difficult to remember and type (e.g. a long random alphanumeric string with mixed cases and punctuation).
 Click "Save and continue editing".
 
 The user has now been created, but it's useful to fill in more information (this is the normal user editing page).

@@ -35,7 +35,7 @@ When manually creating a group, ignore the "Permissions" block.
 
 ### Creating users
 
-Go to Users -> Add user, set the username (easily identifiable makes it much easier to administrate) and password (use a generator like [correcthorsebatterystaple](https://www.correcthorsebatterystaple.net).
+Go to Users -> Add user, set the username (easily identifiable makes it much easier to administrate) and password (use a generator like [correcthorsebatterystaple](https://www.correcthorsebatterystaple.net)).
 Click "Save and continue editing".
 
 The user has now been created, but it's useful to fill in more information (this is the normal user editing page).
@@ -50,7 +50,7 @@ Ignore the "User permissions" block.
 
 ### Permissions for projects
 
-Go to Projects -> $YOUR_PROJECT -> Object permissions (top right).
+Go to Projects -> $YOURPROJECT -> Object permissions (top right).
 This is a more ergonomic way of managing permissions on a per-project basis than instance-wide permissions set directly on the group or user.
 
 Object permissions can be set for users or for groups.
